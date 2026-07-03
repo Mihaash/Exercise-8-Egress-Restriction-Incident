@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: egress-test-app
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: egress-test
+  template:
+    metadata:
+      labels:
+        app: egress-test
+    spec:
+      containers:
+      - name: utils-container
+        image: curlimages/curl:latest
+        command: ["/bin/sh", "-c", "while true; do echo '--- Testing Connection ---'; curl -I -m 5 https://dynamodb.us-east-1.amazonaws.com; sleep 5; done"]
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "64Mi"
